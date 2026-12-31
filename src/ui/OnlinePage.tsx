@@ -180,8 +180,7 @@ function OnlineGame({ session, now, settings, toRoom }: { session: Session; now:
   const counted = useRef(-1);
   const quit = () => { session.leave(); location.hash = ''; };
   const me = match.players[match.mine];
-  const winner = match.players.find(({ place }) => place === 1);
-  const over = match.phase.name === 'over';
+  const isOver = () => match.phase.name === 'over';
   const ready = room.guests[room.me]?.ready;
   const others = room.guests.filter((guest, n) => guest.here && n !== room.me);
   const willing = others.filter((guest) => guest.ready).length;
@@ -197,7 +196,10 @@ function OnlineGame({ session, now, settings, toRoom }: { session: Session; now:
     saveBests(bests, storage);
     play(me.place === 1 ? 'win' : 'lose');
   };
-  const title = match.watching ? `${winner?.name ?? 'Nobody'} wins` : me.place === 1 ? 'You win!' : two ? `${winner?.name ?? 'Your opponent'} wins` : `${nth(me.place ?? 0)} place`;
+  const title = () => {
+    const winner = match.players.find(({ place }) => place === 1);
+    return match.watching ? `${winner?.name ?? 'Nobody'} wins` : me.place === 1 ? 'You win!' : two ? `${winner?.name ?? 'Your opponent'} wins` : `${nth(me.place ?? 0)} place`;
+  };
   return (
     <GameScreen
       key={match.number}
@@ -205,9 +207,9 @@ function OnlineGame({ session, now, settings, toRoom }: { session: Session; now:
       settings={settings}
       leave={() => setLeaving(true)}
       onPhase={(phase) => { if (phase.name === 'over') finish(); }}
-      ending={over ? (
+      ending={() => isOver() ? (
         <>
-          <h2>{title}</h2>
+          <h2>{title()}</h2>
           {!two && <ol className="places">{[...match.players].sort((a, b) => (a.place ?? 9) - (b.place ?? 9)).map((player, n) => <li key={n} className={player === me && !match.watching ? 'me' : ''}><b>{player.name}</b><span>{player.game.sent} rows sent</span></li>)}</ol>}
           {!match.watching && <dl className="result">
             <div><dt>Rows sent</dt><dd>{me.game.sent}</dd></div>
@@ -226,7 +228,7 @@ function OnlineGame({ session, now, settings, toRoom }: { session: Session; now:
       extra={
         <>
           {now.said && <p key={now.said.id} className={`said ${now.said.mine ? 'mine' : ''}`} role="status">{!now.said.mine && !two ? `${now.said.name}: ` : ''}{PHRASES[now.said.phrase]}</p>}
-          {leaving && !over && (
+          {leaving && !isOver() && (
             <div className="cover" role="dialog" aria-label="Leave the match?">
               <h2>Leave the match?</h2><p>It goes on meanwhile, and leaving counts as losing.</p>
               <button className="go" autoFocus onClick={() => setLeaving(false)}>Play on</button><button onClick={quit}>Leave</button>

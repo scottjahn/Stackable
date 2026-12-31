@@ -99,6 +99,7 @@ small, .quiet { color: var(--quiet); font-size: 1rem; }
 .cover h2 { font-size: 2.3rem; line-height: 1; }
 .cover > button, .cover > .button { width: min(100%, 260px); flex: none; }
 .cover.low { inset: auto 0 0; background: linear-gradient(transparent, rgb(18 15 36 / 0.95) 30%); padding-top: 34px; gap: 6px; }
+.cover.low > button { width: min(56%, 220px); }
 .cover.low h2 { font-size: 1.6rem; }
 .record { color: var(--accent); font-weight: 700; font-size: 1.3rem; }
 .result { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }

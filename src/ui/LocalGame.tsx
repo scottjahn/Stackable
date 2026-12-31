@@ -39,7 +39,7 @@ export function LocalGame({ setup, settings }: { setup: LocalSetup; settings: Se
   };
   const leave = () => (location.hash = '');
 
-  const title = !solo ? (me.place === 1 ? 'You win!' : match.players.length > 2 ? `${nth(me.place ?? 0)} place` : 'You are out') : game.over === 'done' ? (setup.mode === 'sprint' ? time(game.step, true) : 'Time!') : 'The end';
+  const title = () => !solo ? (me.place === 1 ? 'You win!' : match.players.length > 2 ? `${nth(me.place ?? 0)} place` : 'You are out') : game.over === 'done' ? (setup.mode === 'sprint' ? time(game.step, true) : 'Time!') : 'The end';
   return (
     <GameScreen
       match={match}
@@ -50,9 +50,9 @@ export function LocalGame({ setup, settings }: { setup: LocalSetup; settings: Se
         else if (phase.name === 'paused') keep();
       }}
       pausedActions={<><button onClick={again}>Start again</button><button onClick={leave}>{solo ? 'Leave, and go on later' : 'Leave'}</button></>}
-      ending={
+      ending={() => (
         <>
-          <h2>{title}</h2>
+          <h2>{title()}</h2>
           {place === 1 && <p className="record">Your best so far!</p>}
           {place !== null && place > 1 && <p className="record">Your {nth(place)} best</p>}
           <dl className="result">
@@ -66,7 +66,7 @@ export function LocalGame({ setup, settings }: { setup: LocalSetup; settings: Se
           <a className="button" href={solo ? `#${setup.mode}` : '#versus'}>{solo ? `Back to ${MODES[setup.mode].name}` : 'Change opponents'}</a>
           <button onClick={leave}>Menu</button>
         </>
-      }
+      )}
     />
   );
 }

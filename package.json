@@ -1,7 +1,7 @@
 {
   "name": "stackable",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Stackable - a falling-block puzzle for one, or for up to eight online",
   "type": "module",
   "scripts": {

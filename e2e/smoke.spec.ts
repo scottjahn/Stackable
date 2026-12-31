@@ -61,6 +61,17 @@ test('a game ends, and its result is kept', async ({ page }) => {
   await expect(page.locator('.bests li')).toHaveCount(1);
 });
 
+test('losing to the computer tells the place', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('stackable.settings', JSON.stringify({ bots: 2 })));
+  await page.goto('./#versus');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('.count')).toBeVisible();
+  await expect(page.locator('.count')).toBeHidden();
+  const end = page.getByRole('dialog', { name: 'The end' });
+  for (let n = 0; n < 40 && !(await end.isVisible()); n++) await page.keyboard.press('Space');
+  await expect(end).toContainText('3rd place');
+});
+
 test('gestures move, turn, hold and drop', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'by touch only');
   await page.goto('./');
@@ -164,8 +175,17 @@ test('online: three friends on the pages of the server itself', async ({ browser
   await expect(host.locator('.count')).toBeHidden();
   await host.getByRole('button', { name: 'Send blocks to Player 3' }).click();
   await expect(host.getByRole('button', { name: 'Send blocks to Player 3' })).toHaveAttribute('aria-pressed', 'true');
-  await others[1].getByRole('button', { name: 'Leave' }).click();
-  await others[1].getByRole('dialog').getByRole('button', { name: 'Leave' }).click();
+  const lose = async (page: Page, end: string) => {
+    const dialog = page.getByRole('dialog', { name: end });
+    for (let n = 0; n < 60 && !(await dialog.isVisible()); n++) await page.keyboard.press('Space', { delay: 20 });
+    return dialog;
+  };
+  const third = await lose(others[1], 'You are out');
+  await expect(third).toContainText('3rd place');
   await expect(host.locator('.rival.out')).toHaveText('#3');
+  await expect(await lose(others[0], 'The end')).toContainText('2nd place');
+  await expect(host.getByRole('dialog', { name: 'The end' })).toContainText('You win!');
+  await expect(third).toBeHidden();
+  await expect(others[1].getByRole('dialog', { name: 'The end' })).toContainText('3rd place');
   for (const one of [host, ...others]) await one.context().close();
 });

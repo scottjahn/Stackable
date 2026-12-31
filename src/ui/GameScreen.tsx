@@ -13,8 +13,8 @@ import { time } from './words';
 export interface GameScreenProps {
   match: Match;
   settings: Settings;
-  /** What to show when it is over, or when this player is out and the others play on. */
-  ending: ReactNode;
+  /** What to show when it is over, or when this player is out and the others play on. Asked for then, since a match changes by itself. */
+  ending(): ReactNode;
   /** While paused, under "Go on". */
   pausedActions?: ReactNode;
   extra?: ReactNode;
@@ -217,7 +217,7 @@ export function GameScreen({ match, settings, ending, pausedActions, extra, leav
           {pausedActions}
         </div>
       )}
-      {(over || watching) && <div className={`cover ${watching ? 'low' : ''}`} role="dialog" aria-label={over ? 'The end' : 'You are out'}>{ending}</div>}
+      {(over || watching) && <div className={`cover ${watching ? 'low' : ''}`} role="dialog" aria-label={over ? 'The end' : 'You are out'}>{ending()}</div>}
       {extra}
     </main>
   );
