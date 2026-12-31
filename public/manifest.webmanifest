@@ -1,0 +1,34 @@
+{
+  "name": "Stackable",
+  "short_name": "Stackable",
+  "description": "A falling-block puzzle for one, or for up to eight online.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#17142a",
+  "theme_color": "#17142a",
+  "categories": ["games"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "shortcuts": [
+    { "name": "Marathon", "url": "./#marathon", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Against the computer", "url": "./#versus", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Play online", "url": "./#online", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "screenshots/marathon.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Marathon" },
+    { "src": "screenshots/match.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "A match for two" },
+    { "src": "screenshots/menu.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Main menu" },
+    { "src": "screenshots/party-wide.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "Eight players on a wide screen" }
+  ]
+}

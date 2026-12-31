@@ -1,0 +1,7 @@
+.git
+.claude
+node_modules
+dist
+dist-server
+test-results
+coverage

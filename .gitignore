@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-server/
+coverage/
+test-results/
+playwright-report/
+*.log
+.claude/settings.local.json
+# Never in the repository: the key that signs the Android app.
+*.keystore
+signing-key-info.txt
